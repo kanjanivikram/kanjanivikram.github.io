@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vikram Kanjani portfolio</title>
-<meta name="claude:search" content="A dark personal portfolio site for a cloud engineer, with huge condensed red and white headlines, project cards and an about section. Google-colored accents in blue, red, yellow and green; the portrait turns around in 3D on load and spins on click. Animated AI agent cursors with colored tags move across the page and select text as if agents were building it live, with a bottom control bar to stop them. Similar to agentic-build portfolio reels.">
+<meta name="claude:search" content="A light, Google-styled personal portfolio site for a cloud engineer, with huge condensed red and white headlines, project cards and an about section. Google-colored accents in blue, red, yellow and green; the portrait turns around in 3D on load and spins on click. Animated AI agent cursors with colored tags move across the page and select text as if agents were building it live, with a bottom control bar to stop them. Similar to agentic-build portfolio reels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07070a;--ink:#f2efe9;--dim:#8d8a86;--b:#4285F4;--r:#DB4437;--y:#F4B400;--g:#0F9D58;--red:var(--b);--line:#1d1d22;--card:#0e0e12}
+:root{color-scheme:light;--bg:#ffffff;--ink:#202124;--dim:#5f6368;--soft:#3c4043;--alt:#f8f9fa;--b:#4285F4;--r:#DB4437;--y:#F4B400;--g:#0F9D58;--red:var(--b);--line:#dadce0;--card:#fff;--hd:'Google Sans Flex','Google Sans',Outfit,system-ui,sans-serif}
 .gb{color:var(--b)}.gr{color:var(--r)}.gy{color:var(--y)}.gg{color:var(--g)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.5px}
+h1,h2,h3,.big{font-family:var(--hd);font-weight:800;line-height:.95;margin:0;letter-spacing:-.02em}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:5px;z-index:50;background:linear-gradient(90deg,var(--b) 0 25%,var(--r) 25% 50%,var(--y) 50% 75%,var(--g) 75%)}
 .mono{font:500 11px/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .red{color:var(--red)}
@@ -24,27 +26,27 @@ a{color:inherit}
 
 <style>
 nav{position:sticky;top:14px;z-index:20;display:flex;justify-content:center}
-nav div{display:flex;gap:4px;align-items:center;background:#111116cc;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:5px 6px}
-nav b{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--b) 0 25%,var(--r) 0 50%,var(--y) 0 75%,var(--g) 0);display:grid;place-items:center;font:12px Anton,sans-serif}
+nav div{display:flex;gap:4px;align-items:center;background:#ffffffe6;backdrop-filter:blur(10px);box-shadow:0 1px 3px #3c40434d,0 4px 12px #3c404314;border:1px solid var(--line);border-radius:99px;padding:5px 6px}
+nav b{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--b) 0 25%,var(--r) 0 50%,var(--y) 0 75%,var(--g) 0);display:grid;place-items:center;font:800 11px var(--hd);color:#fff}
 nav a{text-decoration:none;font-size:13px;padding:6px 12px;border-radius:99px;color:var(--dim)}
-nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
+nav a:hover,nav a:first-of-type{color:var(--b);background:#e8f0fe}
 .hero{position:relative;min-height:92vh;display:grid;align-items:end;padding:40px 0 90px;overflow:hidden}
-.ghost{position:absolute;inset:6% -2% auto;font:clamp(110px,24vw,340px)/.8 Anton,sans-serif;text-align:center;-webkit-mask-image:linear-gradient(180deg,#000 25%,#0000 92%);mask-image:linear-gradient(180deg,#000 25%,#0000 92%);user-select:none;pointer-events:none}
+.ghost{position:absolute;inset:6% -2% auto;font:clamp(110px,24vw,340px)/.8 var(--hd);text-align:center;-webkit-mask-image:linear-gradient(180deg,#000 25%,#0000 92%);mask-image:linear-gradient(180deg,#000 25%,#0000 92%);user-select:none;pointer-events:none}
 .mark{position:absolute;right:4%;bottom:0;width:min(44vw,560px);z-index:1;perspective:1400px;cursor:pointer}
-.mark::before{content:"";position:absolute;inset:14% -8% 0;background:conic-gradient(from 200deg,var(--b),var(--r),var(--y),var(--g),var(--b));filter:blur(70px);opacity:.42;border-radius:50%;z-index:-1;animation:hue 9s linear infinite}
+.mark::before{content:"";position:absolute;inset:14% -8% 0;background:conic-gradient(from 200deg,var(--b),var(--r),var(--y),var(--g),var(--b));filter:blur(70px);opacity:.3;border-radius:50%;z-index:-1;animation:hue 9s linear infinite}
 @keyframes hue{to{transform:rotate(360deg)}}
 .flip{position:relative;transform-style:preserve-3d;animation:turn 2.4s cubic-bezier(.2,.7,.2,1) .3s both;transition:transform .35s ease-out}
 @keyframes turn{0%{transform:rotateY(180deg) scale(.86)}55%{transform:rotateY(-16deg) scale(1.02)}78%{transform:rotateY(6deg)}100%{transform:rotateY(0)}}
 .flip img{display:block;width:100%;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-mask-image:linear-gradient(0deg,#0000 0,#000 22%);mask-image:linear-gradient(0deg,#0000 0,#000 22%)}
-.flip .back{position:absolute;inset:0;transform:rotateY(180deg);filter:brightness(0) drop-shadow(0 0 1px var(--b)) drop-shadow(0 0 14px #4285f499)}
+.flip .back{position:absolute;inset:0;transform:rotateY(180deg);filter:brightness(0) drop-shadow(0 0 1px var(--b)) drop-shadow(0 0 3px var(--b)) drop-shadow(0 0 16px #4285f4aa)}
 .flip.again{animation:spin 1.6s cubic-bezier(.3,.6,.2,1)}
 @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 .intro{position:relative;z-index:2;max-width:470px}
 .intro .hi{font:600 22px Inter,sans-serif;margin-bottom:6px}
 .intro h1{font-size:clamp(64px,10vw,124px)}
 .intro h3{font-size:clamp(26px,3.6vw,40px);color:var(--red);margin:10px 0 16px}
-.intro p{color:#c9c5bf;margin:0 0 22px}
-.btn{display:inline-block;background:var(--red);color:#fff;font:500 12px "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;padding:12px 18px;border-radius:6px;text-decoration:none}
+.intro p{color:var(--soft);margin:0 0 22px}
+.btn{display:inline-block;background:var(--red);color:#fff;font:500 12px "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;padding:13px 22px;border-radius:99px;text-decoration:none}
 .intro .mono{margin-top:22px}
 @media(max-width:760px){.mark{opacity:.4;right:-18%;width:88vw}}
 </style>
@@ -61,9 +63,9 @@ nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 </div></div></section>
 
 <style>
-.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:34px 20px}
-.stats b{display:block;font:clamp(44px,6vw,72px)/1 Anton,sans-serif}
+.stats b{display:block;font:clamp(44px,6vw,72px)/1 var(--hd)}
 .stats b i{font-style:normal;color:var(--b)}.stats div:nth-child(2) b i{color:var(--r)}.stats div:nth-child(3) b i{color:var(--y)}.stats div:nth-child(4) b i{color:var(--g)}
 </style>
 <section class="stats"><div class="wrap">
@@ -77,13 +79,13 @@ nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 .work{padding:100px 0}
 .work h2{font-size:clamp(60px,10vw,130px);margin:8px 0 50px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
-.card .n{font:44px Anton,sans-serif;color:var(--b)}.card:nth-child(2) .n{color:var(--r)}.card:nth-child(3) .n{color:var(--y)}.card:nth-child(4) .n{color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:box-shadow .2s,transform .2s}.card:hover{box-shadow:0 1px 3px #3c40434d,0 8px 24px #3c40431f;transform:translateY(-3px)}
+.card .n{font:44px var(--hd);color:var(--b)}.card:nth-child(2) .n{color:var(--r)}.card:nth-child(3) .n{color:var(--y)}.card:nth-child(4) .n{color:var(--g)}
 .card h3{font-size:clamp(34px,4vw,50px);margin:6px 0 12px}
-.card p{color:#c9c5bf;margin:0 0 10px}
-.card ul{margin:0 0 18px;padding-left:18px;color:#a9a59f;font-size:15px}
+.card p{color:var(--soft);margin:0 0 10px}
+.card ul{margin:0 0 18px;padding-left:18px;color:var(--dim);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font:500 11px "JetBrains Mono",monospace;border:1px solid #2a2a31;border-radius:5px;padding:5px 8px;color:#bdb9b2}
+.tags span{font:500 11px "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--alt);border-radius:99px;padding:5px 8px;color:var(--soft)}
 </style>
 <section class="work" id="work"><div class="wrap">
 <div class="mono">Selected work</div>
@@ -92,10 +94,10 @@ nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 </div></section>
 
 <style>
-.about{padding:100px 0;background:radial-gradient(ellipse at 15% 0%,#0f9d581f,#0000 55%)}
+.about{padding:100px 0;background:var(--alt)}
 .about h2{font-size:clamp(56px,9vw,120px);margin:10px 0 40px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px}
-.cols p{border:1px solid var(--line);border-radius:10px;padding:22px;margin:0;color:#c9c5bf;font-size:17px}
+.cols p{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin:0;color:var(--soft);font-size:17px}
 </style>
 <section class="about" id="about"><div class="wrap">
 <div class="mono">About</div>
@@ -112,7 +114,7 @@ nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 .note{font-size:13px;color:var(--dim);margin-top:24px}
 </style>
 <section class="contact" id="contact"><div class="wrap">
-<h2 data-agent>Let's <span class="gy">build.</span></h2>
+<h2 data-agent>Let's <span class="gb">build.</span></h2>
 <p data-agent>Open to talks on cloud foundations, identity and AI agents on GCP.</p>
 <a class="btn" href="https://www.linkedin.com/in/vikramkanjani/">LinkedIn ↗</a>
 <div class="note">linkedin.com/in/vikramkanjani</div>
@@ -124,12 +126,12 @@ nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 .ag span{display:inline-block;margin:2px 0 0 12px;font:500 10px "JetBrains Mono",monospace;color:#fff;padding:3px 7px;border-radius:5px;white-space:nowrap}
 .sel{position:absolute;z-index:25;pointer-events:none;border:1px solid;transition:all .5s}
 .sel i{position:absolute;top:-19px;left:-1px;font:500 9px "JetBrains Mono",monospace;font-style:normal;color:#fff;padding:3px 6px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
-.sel::before,.sel::after{content:"";position:absolute;width:5px;height:5px;background:#fff;left:-3px;top:-3px}
+.sel::before,.sel::after{content:"";position:absolute;width:5px;height:5px;background:#fff;outline:1px solid #5f6368;left:-3px;top:-3px}
 .sel::after{left:auto;top:auto;right:-3px;bottom:-3px}
-.bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:12px;align-items:center;background:#0f0f13ee;border:1px solid #26262d;border-radius:99px;padding:6px 6px 6px 16px;font:500 11px "JetBrains Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:#bdb9b2;white-space:nowrap}
+.bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:12px;align-items:center;background:#ffffffee;box-shadow:0 1px 3px #3c40434d,0 6px 18px #3c40431f;border:1px solid var(--line);border-radius:99px;padding:6px 6px 6px 16px;font:500 11px "JetBrains Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--soft);white-space:nowrap}
 .bar .dot{width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--g)}
 .bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:99px;padding:10px 14px;cursor:pointer;color:#fff;background:var(--r);min-height:36px}
-.bar button.off{background:#2a2a31}
+.bar button.off{background:var(--b)}
 .off-agents .ag,.off-agents .sel{opacity:0}
 </style>
 <div class="bar"><span><i class="dot"></i><b id="live">0</b> agents live</span><button id="stop" type="button">■ Stop</button></div>

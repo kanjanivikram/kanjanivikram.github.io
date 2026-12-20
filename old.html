@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vikram Kanjani | Cloud Engineer · Agentic &amp; AI Infra</title>
+<meta name="description" content="Vikram Kanjani, Cloud Engineer with 4+ years across GCP, AWS and Azure. Agentic and AI infrastructure, Kubernetes, Terraform and DevSecOps.">
+<meta name="theme-color" content="#141414">
+<style>
+:root{--red:#e50914;--red2:#b20710;--bg:#141414;--bg2:#181818;--card:#1f1f1f;--text:#fff;--muted:#b3b3b3;--cyan:#22d3ee}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- profile picker ---------- */
+#profiles{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#1b1b1b,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transition:opacity .6s,visibility .6s;padding:1rem}
+#profiles.gone{opacity:0;visibility:hidden}
+#profiles .brand{position:absolute;top:1.6rem;left:2rem}
+#profiles h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:500}
+.plist{display:flex;gap:clamp(.8rem,3vw,2rem);flex-wrap:wrap;justify-content:center}
+.prof{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;color:var(--muted);transition:color .2s;width:clamp(96px,16vw,150px)}
+.prof .av{width:100%;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:clamp(2.2rem,6vw,3.6rem);border:3px solid transparent;transition:.2s}
+.prof:hover,.prof:focus-visible{color:#fff;outline:none}
+.prof:hover .av,.prof:focus-visible .av{border-color:#fff;transform:scale(1.06)}
+.prof small{display:block;font-size:.72rem;opacity:.7;margin-top:-.5rem}
+.av.a1{background:linear-gradient(135deg,#2563eb,#38bdf8)}.av.a2{background:linear-gradient(135deg,#e50914,#f97316)}.av.a3{background:linear-gradient(135deg,#16a34a,#22d3ee)}.av.a4{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.logo{font-weight:900;letter-spacing:.06em;color:var(--red);font-size:1.5rem;text-transform:uppercase;text-shadow:0 0 18px rgba(229,9,20,.45)}
+
+/* ---------- nav ---------- */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1.6rem;padding:.9rem clamp(1rem,4vw,3.5rem);background:linear-gradient(#000c,transparent);transition:background .3s}
+header.nav.solid{background:#141414f2;backdrop-filter:blur(8px)}
+header.nav nav{display:flex;gap:1.2rem;font-size:.9rem;flex-wrap:wrap}
+header.nav nav a{color:#e5e5e5;transition:color .2s}header.nav nav a:hover{color:#b3b3b3}
+header.nav .sp{margin-left:auto;display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--muted)}
+#who{display:flex;align-items:center;gap:.5rem;background:none;border:0}
+#whoav{width:32px;height:32px;border-radius:5px;display:grid;place-items:center;font-size:1.1rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:6rem clamp(1rem,4vw,3.5rem) 4rem;overflow:hidden;isolation:isolate}
+#gl{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#141414 8%,#141414b0 40%,transparent 75%),linear-gradient(0deg,#141414 2%,transparent 35%)}
+.hero .txt{max-width:640px}
+.tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.tag b{color:var(--red);font-size:1.4rem;letter-spacing:0}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:1;font-weight:900;letter-spacing:-.03em;margin:.8rem 0 .4rem}
+.hero h1 span{color:var(--red)}
+.top10{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;margin:.6rem 0}
+.top10 i{font-style:normal;background:var(--red);padding:.1rem .4rem;border-radius:3px;font-size:.8rem;line-height:1.1;text-align:center}
+.meta{display:flex;gap:.8rem;align-items:center;color:var(--muted);font-size:.95rem;margin-bottom:.9rem;flex-wrap:wrap}
+.meta .g{color:#46d369;font-weight:700}.meta .m{border:1px solid #777;padding:0 .35rem;font-size:.8rem}
+.hero p.syn{font-size:clamp(1rem,1.6vw,1.2rem);text-shadow:0 2px 10px #000;max-width:560px}
+.btns{display:flex;gap:.8rem;margin-top:1.5rem;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.7rem;border-radius:5px;border:0;font-weight:700;font-size:1.05rem;transition:.2s}
+.b.w{background:#fff;color:#000}.b.w:hover{background:#ffffffb3}
+.b.g{background:#6d6d6eb3;color:#fff}.b.g:hover{background:#6d6d6e66}
+.b.r{background:var(--red);color:#fff}.b.r:hover{background:var(--red2)}
+.poster{position:absolute;right:clamp(1rem,8vw,9rem);top:50%;transform:translateY(-50%);width:clamp(220px,26vw,380px);perspective:900px}
+.poster .tilt{border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000,0 0 60px rgba(229,9,20,.35);border:1px solid #ffffff22;transition:transform .15s;transform-style:preserve-3d;aspect-ratio:4/5;background:#000}
+.poster img{display:block;width:150%;max-width:none;margin-left:-25%;margin-top:-4%}
+.poster .cap{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1rem .9rem;background:linear-gradient(transparent,#000d);font-weight:800;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase}
+.poster .cap em{color:var(--red);font-style:normal}
+
+/* video-like photo */
+.poster .tilt{position:relative}
+.poster .tilt img{animation:kb 16s ease-in-out infinite,flick 7s steps(1) infinite;transform-origin:50% 30%;will-change:transform}
+@keyframes kb{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.1) translate(-2.5%,2%)}}
+@keyframes flick{0%,100%{filter:none}91%{filter:brightness(1.18) contrast(1.1) saturate(1.2)}92%{filter:brightness(.9) hue-rotate(8deg)}93%{filter:none}}
+.poster .tilt:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.28) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:sweep 5.5s ease-in-out infinite;pointer-events:none;mix-blend-mode:overlay}
+@keyframes sweep{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);pointer-events:none;mix-blend-mode:multiply}
+.grain{position:absolute;inset:-50%;width:200%;height:200%;opacity:.16;pointer-events:none;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grn .6s steps(6) infinite}
+@keyframes grn{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-4%,-3%)}80%{transform:translate(7%,5%)}100%{transform:translate(0,0)}}
+.rec{position:absolute;top:.8rem;left:.9rem;display:flex;align-items:center;gap:.4rem;font:700 .72rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-shadow:0 1px 4px #000;pointer-events:none}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tc{position:absolute;top:.8rem;right:.9rem;font:700 .72rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-shadow:0 1px 4px #000;pointer-events:none}
+.pb{height:3px;background:#ffffff44;border-radius:2px;margin-bottom:.7rem}.pb i{display:block;height:100%;width:0;background:var(--red);border-radius:2px;position:relative}
+.pb i:after{content:"";position:absolute;right:-5px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+/* ---------- rows ---------- */
+main{position:relative;margin-top:-9vh;z-index:2;padding-bottom:3rem}
+.row{padding:1.1rem 0 .6rem}
+.row h2{font-size:clamp(1.1rem,2vw,1.45rem);font-weight:700;padding:0 clamp(1rem,4vw,3.5rem);margin-bottom:.6rem;color:#e5e5e5}
+.row h2 small{color:var(--muted);font-weight:400;font-size:.8rem;margin-left:.6rem}
+.rail{position:relative}
+.track{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.9rem clamp(1rem,4vw,3.5rem) 1.6rem;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:.9rem;bottom:1.6rem;width:clamp(2rem,3.5vw,3.5rem);border:0;background:#141414cc;color:#fff;font-size:2rem;z-index:5;opacity:0;transition:.2s}
+.rail:hover .arr{opacity:1}.arr.l{left:0}.arr.rr{right:0}.arr:hover{background:#141414f2}
+@media (hover:none){.arr{display:none}}
+
+.tile{flex:none;scroll-snap-align:start;position:relative;border-radius:6px;background:var(--card);overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s,z-index 0s;border:0;text-align:left;color:#fff;display:flex;flex-direction:column}
+.tile:hover,.tile:focus-visible{transform:scale(1.07) translateY(-4px);box-shadow:0 14px 40px #000c,0 0 0 2px #ffffff55;z-index:3;outline:none}
+.tile.exp{width:clamp(250px,26vw,360px);aspect-ratio:16/10;padding:1.1rem;justify-content:flex-end}
+.tile.exp .co{position:absolute;top:1rem;left:1.1rem;right:1.1rem;font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.tile.exp .ti{font-weight:700;font-size:1rem}.tile.exp .dt{font-size:.82rem;color:#ddd;opacity:.85}
+.tile.exp .prog{height:4px;background:#ffffff33;margin-top:.7rem;border-radius:2px}.tile.exp .prog i{display:block;height:100%;background:var(--red);border-radius:2px}
+.tile.exp .now{position:absolute;top:.8rem;right:.8rem;background:var(--red);font-size:.65rem;font-weight:800;letter-spacing:.1em;padding:.15rem .45rem;border-radius:3px}
+.tile.exp:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000b);pointer-events:none}
+.tile.exp>*{position:relative;z-index:1}.tile.exp .co,.tile.exp .now{position:absolute}
+.e1{background:linear-gradient(135deg,#1a73e8,#0b3d91)}.e2{background:linear-gradient(135deg,#6d28d9,#1e1b4b)}.e3{background:linear-gradient(135deg,#0f766e,#064e3b)}.e4{background:linear-gradient(135deg,#b45309,#451a03)}
+
+.tile.top{width:clamp(210px,20vw,270px);flex-direction:row;background:none;overflow:visible;gap:0;align-items:stretch}
+.tile.top .n{font-size:clamp(7rem,12vw,10rem);font-weight:900;line-height:.85;color:#141414;-webkit-text-stroke:3px #595959;letter-spacing:-.08em;align-self:flex-end;margin-right:-.9rem;z-index:0;pointer-events:none}
+.tile.top .bx{flex:1;background:var(--card);border-radius:6px;padding:1rem;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;z-index:1;position:relative;overflow:hidden}
+.tile.top .bx b{font-size:1.15rem;line-height:1.15;position:relative}.tile.top .bx span{font-size:.78rem;color:var(--muted);margin-top:.35rem;position:relative}
+.tile.top .bx:before{content:"";position:absolute;inset:0;background:var(--g,linear-gradient(135deg,#333,#111));opacity:.9}
+
+.tile.stat{width:clamp(170px,15vw,210px);aspect-ratio:1;padding:1.1rem;justify-content:space-between;background:linear-gradient(145deg,#262626,#161616)}
+.tile.stat b{font-size:clamp(2.3rem,4vw,3.2rem);font-weight:900;line-height:1;background:linear-gradient(120deg,#fff,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
+.tile.stat span{font-size:.88rem;color:#d0d0d0}
+.tile.stat:before{content:"";position:absolute;right:-30%;top:-30%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--red),transparent 65%);opacity:.18}
+
+.tile.cert{width:clamp(210px,19vw,260px);padding:1.1rem;gap:.9rem;background:linear-gradient(160deg,#242424,#171717);min-height:150px}
+.tile.cert .ic{width:46px;height:46px}.tile.cert .ic svg{width:100%;height:100%;display:block}
+.tile.cert b{font-size:.98rem;line-height:1.25}
+.tile.edu{width:clamp(250px,24vw,340px);padding:1.2rem;gap:.4rem;background:linear-gradient(135deg,#262626,#161616);border-left:4px solid var(--red)}
+.tile.edu b{font-size:1.1rem}.tile.edu span{color:var(--muted);font-size:.92rem}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;z-index:90;background:#000b;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:4vh 1rem}
+#modal.open{display:flex}
+.sheet{background:var(--bg2);width:min(860px,100%);border-radius:10px;overflow:hidden;box-shadow:0 20px 80px #000;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.sheet .top{height:230px;position:relative;display:flex;align-items:flex-end;padding:1.5rem 2rem}
+.sheet .top:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,var(--bg2))}
+.sheet .top h3{position:relative;z-index:1;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;line-height:1.05}
+.x{position:absolute;top:1rem;right:1rem;width:38px;height:38px;border-radius:50%;background:#181818;border:0;font-size:1.3rem;z-index:3}
+.sheet .bd{padding:0 2rem 2rem}.sheet .bd .meta{margin-top:.2rem}
+.sheet ul{margin:.6rem 0 0 1.2rem;color:#d2d2d2}.sheet li{margin:.45rem 0}
+.sheet p{color:#d2d2d2}.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem}.chips span{font-size:.8rem;padding:.2rem .7rem;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22}
+
+footer{max-width:900px;margin:2rem auto 0;padding:2rem 1.5rem 3rem;text-align:center;color:var(--muted);font-size:.9rem}
+footer .links{display:flex;gap:1.2rem;justify-content:center;margin-bottom:1rem;flex-wrap:wrap}
+footer .links a{border:1px solid #555;padding:.5rem 1.2rem;border-radius:5px;color:#fff;transition:.2s}footer .links a:hover{border-color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (max-width:820px){
+ .poster{top:5.2rem;right:1rem;transform:none;width:120px}.poster .rec,.poster .tc,.poster .cap{display:none}header.nav nav{display:none}.hero{align-items:flex-end}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body class="locked">
+
+<!-- WHO'S WATCHING -->
+<section id="profiles" aria-label="Choose a profile">
+  <div class="brand logo">Vikram Kanjani</div>
+  <h1>Who's watching?</h1>
+  <div class="plist" id="plist"></div>
+</section>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo">Vikram Kanjani</a>
+  <nav>
+    <a href="#top">Home</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#impact">Impact</a><a href="#certs">Certifications</a><a href="#education">Education</a>
+  </nav>
+  <div class="sp">
+    <button id="who" title="Switch profile"><span id="whoname"></span><span id="whoav"></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="txt">
+    <div class="tag"><b>V</b> Original Series</div>
+    <h1>Vikram<br><span>Kanjani</span></h1>
+    <div class="top10"><i>TOP<br>10</i> #1 in Agentic &amp; AI Infra today</div>
+    <div class="meta"><span class="g">99% match</span><span>2019 – Present</span><span class="m">TV-MA</span><span>4+ yrs</span><span>GCP · AWS · Azure</span></div>
+    <p class="syn">Cloud Engineer building the infrastructure behind agentic and AI systems. I design, automate and secure platforms across GCP, AWS and Azure, with Kubernetes, Terraform and a security-first mindset.</p>
+    <div class="btns">
+      <button class="b w" id="play">▶ Play current role</button>
+      <button class="b g" id="more">ⓘ More info</button>
+      <a class="b r" href="https://www.linkedin.com/in/vikramkanjani/" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+  </div>
+  <div class="poster" id="poster">
+    <div class="tilt" id="tilt"><img src="photo.jpg" alt="Portrait of Vikram Kanjani"><div class="scan"></div><div class="grain"></div><div class="rec"><i></i>REC</div><div class="tc" id="tc">00:00:00:00</div><div class="cap"><div class="pb"><i id="pbi"></i></div>Now streaming · <em>Vikram Kanjani</em></div></div>
+  </div>
+</section>
+
+<main id="rows"></main>
+
+<footer>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/vikramkanjani/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/kanjanivikram" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p>© 2026 Vikram Kanjani · Built with Three.js · Streaming 24/7, no subscription required.</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+
+var D={"about": "Cloud Security Engineer with 4+ years of experience architecting, automating, and securing cloud infrastructure across GCP, AWS, and Azure. I design secure enterprise solutions that meet FedRAMP, HIPAA and PCI-DSS requirements, automate deployments with Terraform and CI/CD pipelines, and write Python, Go and Bash. Today my focus is the infrastructure that agentic and AI systems run on.", "icons": {"gcp": "<svg viewBox=\"0 0 48 48\"><polygon points=\"24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5\" fill=\"#4285f4\"/><polygon points=\"24,12 34,18 34,30 24,36 14,30 14,18\" fill=\"#fff\"/><polygon points=\"24,18 29,21 29,27 24,30 19,27 19,21\" fill=\"#ea4335\"/></svg>", "aws": "<svg viewBox=\"0 0 48 48\"><rect x=\"2\" y=\"6\" width=\"44\" height=\"36\" rx=\"8\" fill=\"#232f3e\"/><text x=\"24\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"16\" fill=\"#fff\">aws</text><path d=\"M10 34 Q24 42 38 34\" stroke=\"#ff9900\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "tf": "<svg viewBox=\"0 0 48 48\"><polygon points=\"5,5 18,12.5 18,27.5 5,20\" fill=\"#7b42bc\"/><polygon points=\"20,13.5 33,21 33,36 20,28.5\" fill=\"#7b42bc\"/><polygon points=\"20,-1.5 33,6 33,21 20,13.5\" fill=\"#7b42bc\" transform=\"translate(0,1)\"/><polygon points=\"35,22 43,17 43,2 35,6.5\" fill=\"#7b42bc\" opacity=\"0\"/></svg>", "k8s": "<svg viewBox=\"0 0 48 48\"><polygon points=\"24,3 40,11 44,28 33,42 15,42 4,28 8,11\" fill=\"#326ce5\"/><circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"24\" r=\"2.5\" fill=\"#fff\"/><g stroke=\"#fff\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M24 15v-6M24 33v6M15 24H9M33 24h6M17.6 17.6l-4-4M30.4 30.4l4 4M30.4 17.6l4-4M17.6 30.4l-4 4\"/></g></svg>", "ms": "<svg viewBox=\"0 0 48 48\"><rect x=\"5\" y=\"5\" width=\"18\" height=\"18\" fill=\"#f25022\"/><rect x=\"25\" y=\"5\" width=\"18\" height=\"18\" fill=\"#7fba00\"/><rect x=\"5\" y=\"25\" width=\"18\" height=\"18\" fill=\"#00a4ef\"/><rect x=\"25\" y=\"25\" width=\"18\" height=\"18\" fill=\"#ffb900\"/></svg>", "r": "<svg viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"21\" fill=\"#276dc3\"/><text x=\"24\" y=\"33\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"28\" fill=\"#fff\">R</text></svg>"}, "jobs": [{"co": "Google", "title": "Cloud Engineer", "dates": "Oct 2025 – Present", "where": "Dallas", "pct": 60, "pts": ["Architected secure, highly available GCP infrastructure and networking, supporting enterprise workloads with 99.99% availability and 30% lower latency.", "Led customer-facing cloud migrations and technical engagements, migrating 50+ applications and speeding up adoption timelines by 35–40%.", "Automated infrastructure and application deployments with Infrastructure as Code and Python/Go, cutting provisioning time by 60% and configuration errors by 40%.", "Implemented security and compliance controls (IAM, encryption, certificate and key management), reaching 100% audit pass rates and 25% fewer security incidents.", "Designed and modernized platforms on Google Kubernetes Engine, tripling deployment frequency and improving scalability by 50%."]}, {"co": "Quebec Solutions", "title": "Cloud Infrastructure Engineer", "dates": "Jul 2024 – Oct 2025", "where": "Dallas", "pct": 100, "pts": ["Designed secure multi-region VPC architectures on GCP and AWS with IAM and network segmentation.", "Built serverless GCP solutions with Cloud Functions and Eventarc, secured by IAM and KMS.", "Automated provisioning with Terraform and Cloud Build, enforcing policy-based deployments.", "Deployed and hardened private GKE clusters with Calico network policies and Shielded Nodes.", "Integrated Vault and GCP Secret Manager for secrets management across CI/CD.", "Implemented HIPAA and PCI controls: audit logging, encryption at rest and in transit, least-privilege access.", "Led threat modeling, access audits and vulnerability remediation across cloud infrastructure.", "Worked with enterprise clients and internal security teams on compliance and architecture readiness."]}, {"co": "CSS Corp", "title": "Cloud Engineer", "dates": "Dec 2020 – Jan 2022", "where": "India", "pct": 100, "pts": ["Delivered secure GCP and Azure solutions with RBAC, NSGs, VPNs and firewall rules.", "Built Azure DevOps CI/CD pipelines with Terraform for secure infrastructure provisioning.", "Managed AKS and GKE clusters with hardened configurations, role-based access and secrets rotation.", "Implemented Zero Trust architecture, Identity-Aware Proxy and Azure Key Vault integration.", "Monitored infrastructure with Stackdriver and Azure Monitor, detecting anomalies and starting response workflows.", "Joined customer reviews, compliance checklists and gap remediation planning."]}, {"co": "Beawel Tech", "title": "Junior Cloud Engineer", "dates": "Dec 2019 – Nov 2020", "where": "India", "pct": 100, "pts": ["Automated EC2, VPC and IAM configuration with Python and Bash, enforcing least privilege and MFA.", "Enabled CloudTrail, S3 access logs and IDS rules for security audit readiness.", "Responded to incidents by isolating workloads, rotating keys and performing root cause analysis.", "Wrote documentation for incident response, hardening guides and configuration standards."]}], "skills": [{"name": "Google Cloud", "sub": "IAM · GKE · Cloud Functions · BigQuery", "g": "linear-gradient(135deg,#4285f4,#0b3d91)", "tags": ["IAM", "GKE", "Cloud Functions", "BigQuery", "Eventarc", "Cloud Build", "Secret Manager"]}, {"name": "Kubernetes", "sub": "GKE · EKS · AKS · Helm", "g": "linear-gradient(135deg,#326ce5,#0b1f5c)", "tags": ["GKE", "EKS", "AKS", "Helm", "Calico network policies", "Shielded Nodes"]}, {"name": "Terraform", "sub": "Infrastructure as Code", "g": "linear-gradient(135deg,#7b42bc,#2a1450)", "tags": ["Terraform", "CloudFormation", "Ansible", "ARM Templates"]}, {"name": "AWS", "sub": "EKS · EC2 · Lambda", "g": "linear-gradient(135deg,#ff9900,#5c3300)", "tags": ["EKS", "EC2", "Lambda", "VPC", "CloudTrail", "CloudWatch"]}, {"name": "Azure", "sub": "AKS · AD · DevOps", "g": "linear-gradient(135deg,#0078d4,#002a4d)", "tags": ["AKS", "Azure AD", "Azure DevOps", "Key Vault", "Azure Monitor", "ARM Templates"]}, {"name": "Python", "sub": "boto3 · GCP SDK", "g": "linear-gradient(135deg,#3776ab,#12304a)", "tags": ["Python", "boto3", "GCP SDK", "Automation"]}, {"name": "Cloud Security", "sub": "IAM · KMS · Vault · Zero Trust", "g": "linear-gradient(135deg,#e50914,#3a0407)", "tags": ["IAM", "RBAC", "KMS", "OAuth2", "TLS", "SSO", "HashiCorp Vault", "Zero Trust", "FedRAMP", "HIPAA", "PCI-DSS", "IDS", "SIEM", "Incident response"]}, {"name": "CI/CD & DevSecOps", "sub": "GitHub Actions · Jenkins · Azure DevOps", "g": "linear-gradient(135deg,#16a34a,#052e16)", "tags": ["GitHub Actions", "Jenkins", "Azure DevOps", "GitLab CI/CD", "AWS CodePipeline"]}, {"name": "Observability", "sub": "Prometheus · Grafana · ELK", "g": "linear-gradient(135deg,#f97316,#4a1d03)", "tags": ["Stackdriver", "Prometheus", "Grafana", "ELK", "CloudWatch", "Azure Monitor"]}, {"name": "Go & Bash", "sub": "Automation and tooling", "g": "linear-gradient(135deg,#00add8,#04303b)", "tags": ["Go", "Bash", "PowerShell", "YAML", "JSON"]}], "stats": [{"v": "99.99%", "l": "availability on enterprise GCP workloads", "ctx": "Architected secure, highly available GCP infrastructure and networking at Google, supporting enterprise workloads at 99.99% availability."}, {"v": "50+", "l": "applications migrated to the cloud", "ctx": "Led customer-facing cloud migrations and technical engagements, speeding up adoption timelines by 35–40%."}, {"v": "60%", "l": "faster provisioning with IaC", "ctx": "Automated infrastructure and application deployments with Infrastructure as Code and Python/Go, cutting provisioning time by 60%."}, {"v": "30%", "l": "lower latency", "ctx": "Networking and infrastructure design on GCP reduced latency by 30%."}, {"v": "3×", "l": "deployment frequency on GKE", "ctx": "Modernized platforms on Google Kubernetes Engine, tripling deployment frequency and improving scalability by 50%."}, {"v": "100%", "l": "audit pass rate", "ctx": "Implemented IAM, encryption, and certificate and key management controls, reaching 100% audit pass rates."}, {"v": "25%", "l": "fewer security incidents", "ctx": "Security and compliance controls reduced security incidents by 25%."}, {"v": "40%", "l": "fewer configuration errors", "ctx": "Infrastructure as Code and automation reduced configuration errors by 40%."}], "certs": [{"t": "Google Professional Cloud Architect", "i": "gcp", "by": "Google Cloud"}, {"t": "AWS Certified Solutions Architect – Associate", "i": "aws", "by": "Amazon Web Services"}, {"t": "AWS Certified Cloud Practitioner", "i": "aws", "by": "Amazon Web Services"}, {"t": "HashiCorp Certified: Terraform Associate", "i": "tf", "by": "HashiCorp"}, {"t": "Architecting with Google Kubernetes Engine: Production", "i": "k8s", "by": "Google Cloud"}, {"t": "Career Essentials in AI", "i": "ms", "by": "Microsoft and LinkedIn"}, {"t": "Supervised Learning in R: Classification", "i": "r", "by": "Course completion"}], "edu": [{"d": "Master's in Information Technology Management", "s": "University of Texas at Dallas, USA"}, {"d": "Bachelor's in Civil Engineering", "s": "Lovely Professional University, Punjab, India"}]};
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+/* ---------- 3D neural network hero ---------- */
+(function(){
+  var cv=document.getElementById('gl'); if(!cv) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var r; try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});}catch(e){return}
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=9;
+  var g=new THREE.Group();sc.add(g);
+  var N=130,pts=[],pos=new Float32Array(N*3),R=6.2;
+  for(var i=0;i<N;i++){var u=Math.random(),v=Math.random(),th=2*Math.PI*u,ph=Math.acos(2*v-1),rr=R*Math.cbrt(Math.random());
+    var p=new THREE.Vector3(rr*Math.sin(ph)*Math.cos(th),rr*Math.sin(ph)*Math.sin(th),rr*Math.cos(ph));pts.push(p);pos.set([p.x,p.y,p.z],i*3)}
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.9})));
+  var lp=[];for(var a=0;a<N;a++)for(var b=a+1;b<N;b++)if(pts[a].distanceTo(pts[b])<2.3)lp.push(pts[a].x,pts[a].y,pts[a].z,pts[b].x,pts[b].y,pts[b].z);
+  var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+  g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xe50914,transparent:true,opacity:.35})));
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,1),new THREE.MeshBasicMaterial({color:0xe50914,wireframe:true,transparent:true,opacity:.55}));g.add(core);
+  var core2=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,0),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.2}));g.add(core2);
+  var pulses=[];for(var k=0;k<14;k++){var m=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));g.add(m);pulses.push({m:m,a:Math.floor(Math.random()*N),b:Math.floor(Math.random()*N),t:Math.random()})}
+  var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  function size(){var w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();g.position.x=w>820?3.2:0}
+  addEventListener('resize',size);size();
+  var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+  var t0=performance.now();
+  function loop(){requestAnimationFrame(loop);if(!vis)return;var t=(performance.now()-t0)/1000;
+    if(!reduce){g.rotation.y=t*.08+mx*.6;g.rotation.x=my*.4+Math.sin(t*.2)*.08;core.rotation.x=t*.3;core.rotation.y=t*.2;core2.rotation.y=-t*.15;core2.rotation.z=t*.1}
+    pulses.forEach(function(p){p.t+=.006;if(p.t>1){p.t=0;p.a=p.b;p.b=Math.floor(Math.random()*N)}p.m.position.lerpVectors(pts[p.a],pts[p.b],p.t)});
+    r.render(sc,cam)}
+  loop();
+})();
+</script>
+
+<script>
+/* ---------- render rows ---------- */
+var $=function(s,c){return(c||document).querySelector(s)};
+function el(h){var t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild}
+var rows={};
+function addRow(id,title,sub,tiles){
+  var s=el('<section class="row reveal" id="'+id+'"><h2>'+title+(sub?'<small>'+sub+'</small>':'')+'</h2><div class="rail"><button class="arr l" aria-label="Scroll left">‹</button><div class="track"></div><button class="arr rr" aria-label="Scroll right">›</button></div></section>');
+  var tr=$('.track',s);tiles.forEach(function(t){tr.appendChild(t)});
+  $('.arr.l',s).onclick=function(){tr.scrollBy({left:-tr.clientWidth*.8,behavior:'smooth'})};
+  $('.arr.rr',s).onclick=function(){tr.scrollBy({left:tr.clientWidth*.8,behavior:'smooth'})};
+  rows[id]=s;return s;
+}
+function esc(s){return s.replace(/&/g,'&amp;')}
+// experience
+addRow('experience','Continue Watching for Vikram','Experience',D.jobs.map(function(j,i){
+  var t=el('<button class="tile exp e'+(i+1)+'"><span class="co">'+esc(j.co)+'</span>'+(i===0?'<span class="now">NOW PLAYING</span>':'')+'<span class="ti">'+esc(j.title)+'</span><span class="dt">'+j.dates+' · '+j.where+'</span><div class="prog"><i style="width:'+j.pct+'%"></i></div></button>');
+  t.onclick=function(){openJob(j,i)};return t}));
+// skills top 10
+addRow('skills','Top 10 Skills in Cloud Today','',D.skills.map(function(s,i){
+  var t=el('<button class="tile top"><span class="n">'+(i+1)+'</span><span class="bx" style="--g:'+s.g+'"><b>'+esc(s.name)+'</b><span>'+esc(s.sub)+'</span></span></button>');
+  t.onclick=function(){openSkill(s,i)};return t}));
+// impact
+addRow('impact','Trending Now: Impact','Numbers from the résumé',D.stats.map(function(s){
+  var t=el('<button class="tile stat"><b>'+s.v+'</b><span>'+esc(s.l)+'</span></button>');
+  t.onclick=function(){openStat(s)};return t}));
+// certs
+addRow('certs','Certifications','Watch list',D.certs.map(function(c){
+  var t=el('<button class="tile cert"><span class="ic">'+D.icons[c.i]+'</span><b>'+esc(c.t)+'</b></button>');
+  t.onclick=function(){openCert(c)};return t}));
+// education
+addRow('education','Education','Where it all started',D.edu.map(function(e){
+  return el('<div class="tile edu"><b>'+esc(e.d)+'</b><span>'+esc(e.s)+'</span></div>')}));
+
+var main=$('#rows');
+var ORDER={recruiter:['experience','certs','impact','skills','education'],manager:['impact','experience','skills','certs','education'],engineer:['skills','experience','impact','certs','education'],guest:['experience','skills','impact','certs','education']};
+var PROFILES=[
+ {id:'recruiter',name:'Recruiter',em:'💼',cls:'a1',hint:'Jump to experience'},
+ {id:'manager',name:'Hiring Manager',em:'🎯',cls:'a2',hint:'Lead with impact'},
+ {id:'engineer',name:'Engineer',em:'💻',cls:'a3',hint:'Lead with skills'},
+ {id:'guest',name:'Guest',em:'👀',cls:'a4',hint:'Just browsing'}];
+function layout(id){main.innerHTML='';(ORDER[id]||ORDER.guest).forEach(function(k){main.appendChild(rows[k])});observe()}
+function observe(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('.reveal:not(.in)').forEach(function(x){io.observe(x)})}
+
+/* ---------- profile picker ---------- */
+var pl=$('#plist');
+PROFILES.forEach(function(p){
+  var b=el('<button class="prof"><span class="av '+p.cls+'">'+p.em+'</span><span>'+p.name+'</span><small>'+p.hint+'</small></button>');
+  b.onclick=function(){choose(p)};pl.appendChild(b)});
+function choose(p){
+  try{sessionStorage.setItem('prof',p.id)}catch(e){}
+  $('#whoname').textContent=p.name;var av=$('#whoav');av.textContent=p.em;av.className='av '+p.cls;
+  layout(p.id);
+  $('#profiles').classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);
+}
+$('#who').onclick=function(){$('#profiles').classList.remove('gone');document.body.classList.add('locked')};
+var saved;try{saved=sessionStorage.getItem('prof')}catch(e){}
+var sp=PROFILES.filter(function(p){return p.id===saved})[0];
+if(sp)choose(sp);else layout('guest');
+
+/* ---------- nav ---------- */
+addEventListener('scroll',function(){$('#nav').classList.toggle('solid',scrollY>40)},{passive:true});
+
+/* ---------- modal ---------- */
+var M=$('#modal'),S=$('#sheet');
+function open(bg,title,body){
+  S.innerHTML='<button class="x" aria-label="Close">✕</button><div class="top" style="background:'+bg+'"><h3>'+title+'</h3></div><div class="bd">'+body+'</div>';
+  $('.x',S).onclick=close;M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.classList.add('locked')}
+function close(){M.classList.remove('open');M.setAttribute('aria-hidden','true');if($('#profiles').classList.contains('gone'))document.body.classList.remove('locked')}
+M.addEventListener('click',function(e){if(e.target===M)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var GR=['linear-gradient(135deg,#1a73e8,#0b3d91)','linear-gradient(135deg,#6d28d9,#1e1b4b)','linear-gradient(135deg,#0f766e,#064e3b)','linear-gradient(135deg,#b45309,#451a03)'];
+function openJob(j,i){
+  open(GR[i%4],esc(j.co),'<div class="meta"><span class="g">'+(i===0?'Now playing':'Watched')+'</span><span>'+j.dates+'</span><span>'+j.where+'</span></div><h4 style="font-size:1.2rem;margin:.4rem 0">'+esc(j.title)+'</h4><ul>'+j.pts.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>')}
+function openSkill(s,i){open(s.g,esc(s.name),'<div class="meta"><span class="g">#'+(i+1)+' in Vikram\'s toolkit</span></div><p>'+esc(s.sub)+'</p><div class="chips">'+s.tags.map(function(t){return'<span>'+esc(t)+'</span>'}).join('')+'</div>')}
+function openStat(s){open('linear-gradient(135deg,#7f1d1d,#141414)',s.v+' '+esc(s.l),'<p>'+esc(s.ctx)+'</p>')}
+function openCert(c){open('linear-gradient(135deg,#262626,#0a0a0a)',esc(c.t),'<div class="meta"><span class="g">Certified</span></div><p>'+esc(c.by)+'</p>')}
+$('#play').onclick=function(){openJob(D.jobs[0],0)};
+$('#more').onclick=function(){open('linear-gradient(135deg,#e50914,#141414)','About Vikram','<div class="meta"><span class="g">99% match</span><span>4+ years</span><span>Dallas, TX</span></div><p>'+esc(D.about)+'</p><div class="chips"><span>GCP</span><span>AWS</span><span>Azure</span><span>Kubernetes</span><span>Terraform</span><span>Python</span><span>Go</span><span>Zero Trust</span><span>FedRAMP</span><span>HIPAA</span><span>PCI-DSS</span></div>')};
+
+/* ---------- video-style timecode ---------- */
+(function(){var tc=document.getElementById('tc'),pb=document.getElementById('pbi');if(!tc)return;var t0=performance.now(),LEN=24000;
+function p(n,l){return String(n).padStart(l||2,'0')}
+function tick(){var ms=performance.now()-t0,s=ms/1000,f=Math.floor((ms%1000)/1000*24);
+tc.textContent=p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(Math.floor(s)%60)+':'+p(f);
+pb.style.width=((ms%LEN)/LEN*100)+'%';requestAnimationFrame(tick)}tick()})();
+
+/* ---------- poster 3D tilt ---------- */
+var po=$('#poster'),ti=$('#tilt');
+po.addEventListener('pointermove',function(e){var b=po.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;ti.style.transform='rotateY('+x*18+'deg) rotateX('+(-y*18)+'deg) scale(1.03)'});
+po.addEventListener('pointerleave',function(){ti.style.transform=''});
+</script>
+</body>
+</html>

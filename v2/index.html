@@ -29,7 +29,7 @@ nav b{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--b
 nav a{text-decoration:none;font-size:13px;padding:6px 12px;border-radius:99px;color:var(--dim)}
 nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 .hero{position:relative;min-height:92vh;display:grid;align-items:end;padding:40px 0 90px;overflow:hidden}
-.ghost{position:absolute;inset:6% -2% auto;font:clamp(110px,24vw,340px)/.8 Anton,sans-serif;text-align:center;background:linear-gradient(90deg,var(--b) 0 25%,var(--r) 25% 50%,var(--y) 50% 75%,var(--g) 75%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-mask-image:linear-gradient(180deg,#000 25%,#0000 92%);mask-image:linear-gradient(180deg,#000 25%,#0000 92%);user-select:none;pointer-events:none}
+.ghost{position:absolute;inset:6% -2% auto;font:clamp(110px,24vw,340px)/.8 Anton,sans-serif;text-align:center;-webkit-mask-image:linear-gradient(180deg,#000 25%,#0000 92%);mask-image:linear-gradient(180deg,#000 25%,#0000 92%);user-select:none;pointer-events:none}
 .mark{position:absolute;right:4%;bottom:0;width:min(44vw,560px);z-index:1;perspective:1400px;cursor:pointer}
 .mark::before{content:"";position:absolute;inset:14% -8% 0;background:conic-gradient(from 200deg,var(--b),var(--r),var(--y),var(--g),var(--b));filter:blur(70px);opacity:.42;border-radius:50%;z-index:-1;animation:hue 9s linear infinite}
 @keyframes hue{to{transform:rotate(360deg)}}
@@ -50,7 +50,7 @@ nav a:hover,nav a:first-of-type{color:var(--ink);background:#1b1b21}
 </style>
 <nav><div><b>VK</b><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
-<section class="hero" id="home"><div class="ghost">Portfolio</div><div class="mark" id="mark" title="Click to spin"><div class="flip" id="flip"><img src="portrait.webp" alt="Vikram Kanjani" width="640" height="742"><img class="back" src="portrait.webp" alt="" width="640" height="742"></div></div>
+<section class="hero" id="home"><div class="ghost"><span class="gb">P</span><span class="gr">o</span><span class="gy">r</span><span class="gb">t</span><span class="gg">f</span><span class="gr">o</span><span class="gy">l</span><span class="gg">i</span><span class="gb">o</span></div><div class="mark" id="mark" title="Click to spin"><div class="flip" id="flip"><img src="portrait.webp" alt="Vikram Kanjani" width="640" height="742"><img class="back" src="portrait.webp" alt="" width="640" height="742"></div></div>
 <div class="wrap" style="width:100%"><div class="intro">
 <div class="hi" data-agent>Hello, I'm</div>
 <h1 data-agent>Vikram<br>Kanjani<span class="gr">.</span></h1>

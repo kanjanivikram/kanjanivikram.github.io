@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vikram Kanjani portfolio</title>
-<meta name="claude:search" content="A light, Google-styled personal portfolio site for a cloud engineer, with huge condensed red and white headlines, project cards and an about section. Google-colored accents in blue, red, yellow and green; the color portrait turns around in 3D on load, sways gently, and spins on click, on scroll back into view and every few seconds. Animated AI agent cursors with colored tags move across the page and select text as if agents were building it live, with a bottom control bar to stop them. Similar to agentic-build portfolio reels.">
+<meta name="claude:search" content="A light, Google-styled personal portfolio site for a cloud engineer, with huge condensed red and white headlines, project cards and an about section. Google-colored accents in blue, red, yellow and green; the color portrait turns around in 3D on load, sways gently, and spins on click, on scroll back into view and every few seconds. A live "From my GitHub" list shows public repositories. Animated AI agent cursors with colored tags move across the page and select text as if agents were building it live, with a bottom control bar to stop them. Similar to agentic-build portfolio reels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@500;700;800&display=swap" rel="stylesheet">
@@ -87,12 +87,17 @@ nav a:hover,nav a:first-of-type{color:var(--b);background:#e8f0fe}
 .card p{color:var(--soft);margin:0 0 10px}
 .card ul{margin:0 0 18px;padding-left:18px;color:var(--dim);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
+.gh{margin-top:64px}.gh h3{font-size:clamp(28px,3.4vw,40px);margin:8px 0 22px}.gh .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.repo{display:block;text-decoration:none;color:inherit}.repo h4{font:700 22px var(--hd);margin:0 0 8px;color:var(--b);word-break:break-word}.repo p{margin:0 0 14px}.repo .meta{font-size:13px;color:var(--dim);margin-top:12px}
 .tags span{font:500 11px "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--alt);border-radius:99px;padding:5px 8px;color:var(--soft)}
 </style>
 <section class="work" id="work"><div class="wrap">
 <div class="mono">Selected work</div>
 <h2 data-agent>Work that<br><span class="gb">sh</span><span class="gr">i</span><span class="gy">p</span><span class="gg">s.</span></h2>
 <div class="grid" id="cards"></div>
+<div class="gh"><div class="mono">Open source</div><h3>From my <span class="gb">G</span><span class="gr">i</span><span class="gy">t</span><span class="gg">Hub</span></h3>
+<div class="grid" id="repos"><a class="card repo" href="https://github.com/kanjanivikram/gcp-landing-zone-terraform"><h4>gcp-landing-zone-terraform</h4><p>Opinionated GCP landing zone in Terraform: environment folders, org policy guardrails and central audit logging</p><div class="tags"><span>terraform</span><span>gcp</span><span>landing-zone</span><span>iac</span></div><div class="meta">HCL · view on GitHub ↗</div></a></div>
+<p class="meta" style="margin-top:18px"><a href="https://github.com/kanjanivikram">All repositories on github.com/kanjanivikram ↗</a></p></div>
 </div></section>
 
 <style>
@@ -146,6 +151,13 @@ const projects=[
  {t:"Agent pilots",r:"AI agents",d:"AI pilot deployments built with Google's Agent Development Kit and Dialogflow, from discovery to a working demo.",b:["Agents built on ADK","Conversational flows in Dialogflow","Pilot scoping in discovery sessions"],k:["ADK","Dialogflow","Vertex AI","Python"]},
  {t:"Secure foundations",r:"Landing zones",d:"Secure Cloud Foundations work: the org structure, guardrails and logging every later workload depends on.",b:["Folder and project hierarchy","Organization policy guardrails","Central logging, monitoring and BigQuery"],k:["SCF","Terraform","Org Policy","BigQuery"]}];
 const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+
+{const box=document.getElementById("repos"),skip=new Set(["kanjanivikram","kanjanivikram.github.io"]),esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+fetch("https://api.github.com/users/kanjanivikram/repos?sort=pushed&per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+ const repos=list.filter(r=>!r.fork&&!r.archived&&!skip.has(r.name));if(!repos.length)return;
+ const fmt=d=>new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+ box.innerHTML=repos.map(r=>`<a class="card repo" href="${esc(r.html_url)}"><h4>${esc(r.name)}</h4><p>${esc(r.description||"")}</p><div class="tags">${(r.topics||[]).slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="meta">${r.language?esc(r.language)+" · ":""}updated ${esc(fmt(r.pushed_at))} · view on GitHub ↗</div></a>`).join("");
+}).catch(()=>{});}
 document.getElementById("cards").innerHTML=projects.map((p,i)=>`<article class="card"><div class="n">0${i+1}</div><div class="mono">${esc(p.r)}</div><h3 data-agent>${esc(p.t)}</h3><p data-agent>${esc(p.d)}</p><ul data-agent>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
 
 const crew=[["Copy","#4285F4"],["Review","#DB4437"],["Deploy","#F4B400"],["Layout","#0F9D58"],["Tokens","#4285F4"],["Types","#DB4437"],["Polish","#F4B400"],["Motion","#0F9D58"]];

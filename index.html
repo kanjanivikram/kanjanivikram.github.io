@@ -89,6 +89,17 @@ nav a:hover,nav a:first-of-type{color:var(--b);background:#e8f0fe}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .gh{margin-top:64px}.gh h3{font-size:clamp(28px,3.4vw,40px);margin:8px 0 22px}.gh .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
 .repo{display:block;text-decoration:none;color:inherit}.repo h4{font:700 22px var(--hd);margin:0 0 8px;color:var(--b);word-break:break-word}.repo p{margin:0 0 14px}.repo .meta{font-size:13px;color:var(--dim);margin-top:12px}
+.arch{display:grid;gap:28px}
+.arch article{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.arch .pic{display:block;padding:clamp(10px,2vw,26px);background:#fff;border-bottom:1px solid var(--line)}
+.arch .pic img{display:block;width:100%;height:auto}
+.arch .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px 40px;padding:28px}
+.arch h4{font:800 clamp(26px,3vw,36px)/1.05 var(--hd);letter-spacing:-.02em;margin:6px 0 12px}
+.arch p{color:var(--soft);margin:0 0 16px}
+.arch ul{margin:0 0 18px;padding-left:18px;color:var(--dim);font-size:15px}
+.arch .links{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:15px}.arch .links a{color:#1a73e8;text-underline-offset:3px}
+.arch .meta,.gh>.meta{font-size:13px;color:var(--dim)}
+#repos{margin-top:28px}#repos:empty{display:none}
 .tags span{font:500 11px "JetBrains Mono",monospace;border:1px solid var(--line);background:var(--alt);border-radius:99px;padding:5px 8px;color:var(--soft)}
 </style>
 <section class="work" id="work"><div class="wrap">
@@ -96,7 +107,14 @@ nav a:hover,nav a:first-of-type{color:var(--b);background:#e8f0fe}
 <h2 data-agent>Work that<br><span class="gb">sh</span><span class="gr">i</span><span class="gy">p</span><span class="gg">s.</span></h2>
 <div class="grid" id="cards"></div>
 <div class="gh"><div class="mono">Open source</div><h3>From my <span class="gb">G</span><span class="gr">i</span><span class="gy">t</span><span class="gg">Hub</span></h3>
-<div class="grid" id="repos"><a class="card repo" href="https://github.com/kanjanivikram/gcp-landing-zone-terraform"><h4>gcp-landing-zone-terraform</h4><p>Opinionated GCP landing zone in Terraform: environment folders, org policy guardrails and central audit logging</p><div class="tags"><span>terraform</span><span>gcp</span><span>landing-zone</span><span>iac</span></div><div class="meta">HCL · view on GitHub ↗</div></a></div>
+<div class="arch" id="arch"><article data-repo="gcp-landing-zone-terraform"><a class="pic" href="/images/landing-zone-architecture.svg" title="Open the full-size diagram"><img src="/images/landing-zone-architecture.svg" alt="Landing zone architecture: organization controls, four environment folders, a VPC Service Controls perimeter and a central encrypted audit log bucket" width="1320" height="896" loading="lazy"></a>
+<div class="txt"><div><div class="mono">Regulated industries</div><h4>GCP landing zone</h4><p>A Google Cloud organization foundation for banking, insurance and healthcare teams, including those running AI on Vertex AI.</p><div class="links"><a href="https://github.com/kanjanivikram/gcp-landing-zone-terraform">View the code ↗</a><a href="/images/landing-zone-architecture.svg">Full-size diagram ↗</a></div></div>
+<div><ul><li>VPC Service Controls perimeter around data and AI services</li><li>Audit logs from every project in one bucket, encrypted with an HSM key</li><li>20 organization policy guardrails</li><li>Controls mapped to PCI DSS, HIPAA, NIST AI RMF and the EU AI Act</li></ul><div class="tags"><span>Terraform</span><span>VPC-SC</span><span>Cloud KMS</span><span>Org Policy</span></div><div class="meta" data-updated style="margin-top:12px">Terraform · Apache 2.0</div></div></div></article>
+<article data-repo="gke-autopilot-terraform"><a class="pic" href="/images/gke-ai-platform-architecture.svg" title="Open the full-size diagram"><img src="/images/gke-ai-platform-architecture.svg" alt="GKE AI platform architecture: private Autopilot cluster, hardened model server, encrypted storage, Binary Authorization and Cloud NAT" width="1320" height="912" loading="lazy"></a>
+<div class="txt"><div><div class="mono">Secure AI serving</div><h4>GKE Autopilot AI platform</h4><p>A private GKE Autopilot cluster that serves an open model (Gemma on vLLM) on GPUs without any service account keys.</p><div class="links"><a href="https://github.com/kanjanivikram/gke-autopilot-terraform">View the code ↗</a><a href="/images/gke-ai-platform-architecture.svg">Full-size diagram ↗</a></div></div>
+<div><ul><li>Default-deny network policies around the model server</li><li>Model weights and Kubernetes Secrets encrypted with HSM keys</li><li>Binary Authorization checks for signed images (dry-run by default)</li><li>AI threat model included</li></ul><div class="tags"><span>GKE</span><span>vLLM</span><span>Binary Authorization</span><span>Workload Identity</span></div><div class="meta" data-updated style="margin-top:12px">Terraform · Apache 2.0</div></div></div></article>
+</div>
+<div class="grid" id="repos"></div>
 <p class="meta" style="margin-top:18px"><a href="https://github.com/kanjanivikram">All repositories on github.com/kanjanivikram ↗</a></p></div>
 </div></section>
 
@@ -154,8 +172,9 @@ const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
 {const box=document.getElementById("repos"),skip=new Set(["kanjanivikram","kanjanivikram.github.io"]),esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 fetch("https://api.github.com/users/kanjanivikram/repos?sort=pushed&per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
- const repos=list.filter(r=>!r.fork&&!r.archived&&!skip.has(r.name));if(!repos.length)return;
  const fmt=d=>new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+ document.querySelectorAll("#arch [data-repo]").forEach(a=>{const r=list.find(x=>x.name===a.dataset.repo);skip.add(a.dataset.repo);if(r)a.querySelector("[data-updated]").textContent=`Terraform · Apache 2.0 · updated ${fmt(r.pushed_at)}`;});
+ const repos=list.filter(r=>!r.fork&&!r.archived&&!skip.has(r.name));if(!repos.length)return;
  box.innerHTML=repos.map(r=>`<a class="card repo" href="${esc(r.html_url)}"><h4>${esc(r.name)}</h4><p>${esc(r.description||"")}</p><div class="tags">${(r.topics||[]).slice(0,5).map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="meta">${r.language?esc(r.language)+" · ":""}updated ${esc(fmt(r.pushed_at))} · view on GitHub ↗</div></a>`).join("");
 }).catch(()=>{});}
 document.getElementById("cards").innerHTML=projects.map((p,i)=>`<article class="card"><div class="n">0${i+1}</div><div class="mono">${esc(p.r)}</div><h3 data-agent>${esc(p.t)}</h3><p data-agent>${esc(p.d)}</p><ul data-agent>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${p.k.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");

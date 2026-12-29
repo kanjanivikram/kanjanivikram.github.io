@@ -434,12 +434,12 @@ I design and ship cloud foundations and AI pilots for enterprise teams. Most of 
 
     const lines = [
       { d: 0, cls: 't-cmd', txt: '$ terraform apply vikram-kanjani.tfplan' },
-      { d: 180, cls: 't-dim', txt: 'Acquiring state lock · workspace="google-cloud-pso" region="us-central1"' },
-      { d: 380, cls: 't-ok', txt: '✓ module.gemini_enterprise: Provisioned [data-residency + DR + IaC]' },
-      { d: 580, cls: 't-ok', txt: '✓ module.identity_bridge: Federated [Entra ID → Cloud Identity → GCP IAM]' },
-      { d: 780, cls: 't-ok', txt: '✓ module.adk_agent_pilots: Ready [Agent Gateway + Model Armor active]' },
-      { d: 980, cls: 't-ok', txt: '✓ module.secure_foundations: Enforced [VPC-SC + 20 org policies + HSM]' },
-      { d: 1200, cls: 't-info', txt: 'Apply complete! 4 practice areas · 3 open-source repos · 203+ tests passed.' },
+      { d: 180, cls: 't-dim', txt: 'State lock acquired · workspace="gcp-pso" · us-central1' },
+      { d: 380, cls: 't-ok', txt: '✓ module.gemini_enterprise [residency + DR + IaC]' },
+      { d: 580, cls: 't-ok', txt: '✓ module.identity_bridge [Entra ID → Cloud ID → IAM]' },
+      { d: 780, cls: 't-ok', txt: '✓ module.adk_agent_pilots [Agent Gateway + Model Armor]' },
+      { d: 980, cls: 't-ok', txt: '✓ module.secure_foundations [VPC-SC + 20 policies + HSM]' },
+      { d: 1200, cls: 't-info', txt: 'Apply complete! 4 practices · 3 repos · 203+ tests passed.' },
       { d: 1380, cls: 't-dim', txt: 'Type "help" or click a command chip below.' },
     ];
 

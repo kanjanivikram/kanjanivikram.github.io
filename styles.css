@@ -506,12 +506,12 @@ h1, h2, h3, h4 {
 }
 
 .terminal-output {
-  height: 292px;
+  height: 312px;
   overflow-y: auto;
-  padding: 16px 18px 12px;
+  padding: 14px 16px 10px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.65;
+  font-size: 11.75px;
+  line-height: 1.55;
   color: #dcdad1;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
@@ -598,6 +598,7 @@ h1, h2, h3, h4 {
   backdrop-filter: blur(18px);
   border: 1px solid var(--line);
   cursor: pointer;
+  text-align: left;
   transition: border-color 0.22s var(--ease), transform 0.22s var(--ease);
 }
 
@@ -874,13 +875,17 @@ h1, h2, h3, h4 {
   margin: 0 0 24px;
 }
 
+section[id] {
+  scroll-margin-top: 92px;
+}
+
 /* Live Micro-Pipeline Schematic inside Practice Stage */
 .micro-flow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 16px 18px;
+  gap: 7px;
+  padding: 13px 14px;
   margin-bottom: 24px;
   border-radius: var(--radius-md);
   background: #0e0e0d;
@@ -890,14 +895,15 @@ h1, h2, h3, h4 {
 .flow-node {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 12px;
+  gap: 6px;
+  padding: 6px 10px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.09);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .flow-node .led {
